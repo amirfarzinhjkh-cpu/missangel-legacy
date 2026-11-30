@@ -1,0 +1,27 @@
+name: Design quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  design-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get Hallmark checks
+        run: git clone --depth 1 https://github.com/Nutlope/hallmark.git /tmp/hallmark
+      - name: Run Hallmark floor and page gates
+        run: node /tmp/hallmark/skills/hallmark/scripts/sloplint.mjs . --scope page --stage page --tier floor
+      - name: Run Impeccable detector
+        run: npx --yes impeccable detect .
