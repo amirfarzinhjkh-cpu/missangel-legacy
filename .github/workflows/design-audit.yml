@@ -14,11 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
       - name: Get Hallmark checks
         run: git clone --depth 1 https://github.com/Nutlope/hallmark.git /tmp/hallmark
       - name: Run Hallmark floor and page gates
@@ -28,9 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Run Impeccable detector
