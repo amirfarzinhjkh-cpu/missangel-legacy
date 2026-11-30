@@ -1,44 +1,14 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<meta name="description" content="MISSANGEL // اتصال، ردپا، حقیقت. گزارش فنی نشست مرورگر.">
-<title>MISSANGEL // SIGNAL INTELLIGENCE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="NOCT — a quiet place for the restless.">
+<title>NOCT — After Hours</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="noise"></div><div class="scanlines"></div>
-<header class="top"><a class="logo" href="#top"><span class="logo-mark">M</span><span>MISSANGEL<small> SIGNAL INTELLIGENCE</small></span></a><div class="top-right"><span class="live"><i></i> SYSTEM ONLINE</span><span id="clock">--:--:--</span></div></header>
-<main id="top">
-<section class="hero">
-<div class="hero-meta"><span>FIELD REPORT / 001</span><span id="report-id">SESSION: INITIALIZING</span></div>
-<div class="hero-grid"><div class="hero-copy"><p class="eyebrow">DIGITAL FOOTPRINT ANALYSIS</p><h1>ردپای دیجیتال.<br><em>بی‌واسطه.</em></h1><p class="lead">هر اتصال، نشانه‌هایی از خودش به‌جا می‌گذارد. این سامانه فقط داده‌هایی را بررسی می‌کند که مرورگر و سرویس عمومی شبکه واقعاً در اختیارش می‌گذارند.</p><div class="actions"><button id="scanBtn" class="btn primary"><span>⟡</span> آغاز تحلیل نشست</button><button id="copyBtn" class="btn ghost" disabled>کپی گزارش</button></div><div class="micro"><span class="pulse"></span> تحلیل محلی مرورگر · بدون ذخیره‌سازی در سرور</div></div>
-<div class="visual"><div class="radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><div class="radar-sweep"></div><div class="radar-core">M<span>∴</span></div><div class="radar-point p1"></div><div class="radar-point p2"></div></div><div class="visual-label"><span>LIVE TELEMETRY</span><b id="visual-status">AWAITING SCAN</b></div></div></div>
-<div class="hero-bottom"><span>MISSANGEL / OBSERVATION NODE</span><span>NO ASSUMPTIONS. ONLY EVIDENCE.</span></div>
-</section>
-<section class="report" id="report">
-<div class="section-head"><div><p class="eyebrow">01 / CONNECTION INTELLIGENCE</p><h2>گزارش اتصال</h2></div><span class="section-tag" id="scan-state">در انتظار تحلیل</span></div>
-<div class="status-strip"><div class="status-icon">⌁</div><div><b id="status-title">نشستی برای تحلیل انتخاب نشده است.</b><p id="status-desc">برای دریافت داده‌های قابل‌مشاهده، تحلیل را آغاز کن.</p></div><span class="status-code" id="status-code">STANDBY</span></div>
-<div class="data-grid">
-<article class="data-card wide"><div class="card-head"><span>NETWORK / PUBLIC ADDRESS</span><span class="index">01</span></div><div class="big-value" id="ip">— — — —</div><div class="sub-value" id="ip-note">نشانی عمومی هنوز دریافت نشده</div></article>
-<article class="data-card"><div class="card-head"><span>GEO / REGION</span><span class="index">02</span></div><div class="value" id="region">—</div><div class="sub-value" id="country-code">کشور / منطقه</div></article>
-<article class="data-card"><div class="card-head"><span>CLIENT / BROWSER</span><span class="index">03</span></div><div class="value" id="browser">—</div><div class="sub-value" id="platform">سیستم‌عامل / پلتفرم</div></article>
-<article class="data-card"><div class="card-head"><span>DEVICE / DISPLAY</span><span class="index">04</span></div><div class="value" id="device">—</div><div class="sub-value" id="resolution">وضوح صفحه</div></article>
-<article class="data-card"><div class="card-head"><span>LOCALE / TIMEZONE</span><span class="index">05</span></div><div class="value" id="timezone">—</div><div class="sub-value" id="language">زبان مرورگر</div></article>
-<article class="data-card"><div class="card-head"><span>RUNTIME / CAPABILITIES</span><span class="index">06</span></div><div class="value" id="runtime">—</div><div class="sub-value" id="memory">هسته‌های پردازنده / حافظه تقریبی</div></article>
-<article class="data-card"><div class="card-head"><span>CONNECTION / NETWORK</span><span class="index">07</span></div><div class="value" id="connection">—</div><div class="sub-value" id="online">وضعیت اتصال</div></article>
-<article class="data-card"><div class="card-head"><span>SESSION / TIMESTAMP</span><span class="index">08</span></div><div class="value" id="timestamp">—</div><div class="sub-value" id="referrer">منبع ارجاع، در صورت وجود</div></article>
-</div>
-<div class="technical"><div class="technical-head"><span>02 / RAW CLIENT SIGNATURE</span><span>READ-ONLY</span></div><pre id="ua">User-Agent: waiting for scan…</pre><div class="technical-foot"><span>DATA SOURCE: BROWSER APIs + PUBLIC IP LOOKUP</span><span id="duration">—</span></div></div>
-</section>
-<section class="notice"><div class="notice-mark">!</div><div><b>مرزهای دسترسی</b><p>این گزارش به رمزها، فایل‌ها، دوربین، میکروفون، پیام‌ها یا هویت واقعی افراد دسترسی ندارد. مکان احتمالی شبکه از روی IP تخمین زده می‌شود و ممکن است دقیق نباشد. داده‌ها در همین صفحه نمایش داده می‌شوند و به حساب مدیر سایت ارسال یا ذخیره نمی‌شوند.</p></div></section>
-</main>
-<footer><span>MISSANGEL © <b id="year"></b></span><span>ENGINEERED FOR TRANSPARENCY <i>◆</i></span></footer>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js" defer></script>
-</body></html>
+<div class="grain"></div><header><a class="brand" href="#">NOCT<span>.</span></a><nav><a href="#manifesto">Manifesto</a><a href="#archive">Archive</a><a href="#contact">Contact</a></nav><button id="menu" aria-label="Toggle menu">☰</button></header>
+<main><section class="hero"><div class="eyebrow"><span class="pulse"></span> INDEPENDENT DIGITAL SPACE</div><h1>Somewhere<br>after <em>everything.</em></h1><p class="intro">For the ones who never quite fit the noise.<br>A place to pause, disappear, and begin again.</p><a class="cta" href="#manifesto">ENTER THE NIGHT <span>↘</span></a><div class="hero-foot"><span>EST. IN THE VOID</span><span>01 — 03</span></div></section>
+<section id="manifesto" class="manifesto"><div class="label">01 / THE IDEA</div><div><h2>Not everything<br>needs <em>an audience.</em></h2><p>We made this space for the thoughts that arrive at 3 AM. No performance. No algorithm to please. Just a little room to breathe, to create, to be.</p></div></section>
+<section id="archive" class="archive"><div class="label">02 / FRAGMENTS</div><h2>Collected<br><em>silences.</em></h2><div class="cards"><article class="card"><span>01 / NOTE</span><h3>The art of vanishing</h3><p>Sometimes leaving is the only way to hear yourself.</p><a href="#contact">READ FRAGMENT ↗</a></article><article class="card"><span>02 / THOUGHT</span><h3>Unfinished things</h3><p>Maybe unfinished is just another word for alive.</p><a href="#contact">READ FRAGMENT ↗</a></article><article class="card"><span>03 / STATIC</span><h3>Quiet rebellion</h3><p>Choosing silence in a world that sells noise.</p><a href="#contact">READ FRAGMENT ↗</a></article></div></section>
+<section id="contact" class="contact"><div class="label">03 / SIGNAL</div><h2>Leave a trace.<br>Or <em>don't.</em></h2><p>For now, the silence is intentional.</p><a class="cta" href="mailto:hello@noct.space">SEND A SIGNAL ↗</a></section></main>
+<footer><span>NOCT © 2026</span><span>MADE IN THE HOURS THAT DON'T EXIST</span><a href="#">BACK TO TOP ↑</a></footer><script src="app.js"></script></body></html>
