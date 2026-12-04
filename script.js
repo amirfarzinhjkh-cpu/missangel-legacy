@@ -72,7 +72,7 @@ if(ctx&&!reduced){
     }
     raf=requestAnimationFrame(draw);
   };draw();
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!raf)draw()});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)draw()});
 }
 
 // Copy contact handle
