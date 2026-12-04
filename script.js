@@ -1,38 +1,57 @@
 "use strict";
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
+const menuButton = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "باز کردن منو" : "بستن منو");
-  mainNav.classList.toggle("open", !isOpen);
+menuButton.addEventListener("click", () => {
+  const open = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!open));
+  menuButton.setAttribute("aria-label", open ? "باز کردن منو" : "بستن منو");
+  nav.classList.toggle("open", !open);
 });
 
-mainNav.querySelectorAll("a").forEach((link) => {
+nav.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "باز کردن منو");
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "باز کردن منو");
   });
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const revealTargets = document.querySelectorAll(
-  ".section-heading, .about-title, .about-text, .interest-card, .focus-panel, .quote-section blockquote, .contact-layout"
-);
+const copyButton = document.getElementById("copyId");
+const feedback = document.getElementById("copyFeedback");
 
+copyButton.addEventListener("click", async () => {
+  const value = "@AMORYG";
+  try {
+    await navigator.clipboard.writeText(value);
+    feedback.textContent = "آیدی تلگرام کپی شد.";
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.position = "absolute";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    feedback.textContent = copied ? "آیدی تلگرام کپی شد." : "کپی خودکار ممکن نبود؛ آیدی: @AMORYG";
+  }
+});
+
+const targets = document.querySelectorAll(".section-top,.about-grid,.interest-card,.projects-intro,.project-card,.now-panel,.quote blockquote,.contact-grid");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  revealTargets.forEach((element) => element.classList.add("reveal"));
-  const observer = new IntersectionObserver((entries, currentObserver) => {
+  targets.forEach((el) => el.classList.add("reveal"));
+  const observer = new IntersectionObserver((entries, current) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        currentObserver.unobserve(entry.target);
+        current.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-  revealTargets.forEach((element) => observer.observe(element));
+  }, { threshold: 0.1 });
+  targets.forEach((el) => observer.observe(el));
 }
