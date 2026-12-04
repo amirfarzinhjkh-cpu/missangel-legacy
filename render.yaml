@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: amoryg-personal
+    runtime: static
+    branch: main
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
