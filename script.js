@@ -81,3 +81,43 @@ $("#copyId")?.addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText("@AMORYG");feedback.textContent="آیدی تلگرام کپی شد."}
   catch{feedback.textContent="آیدی تلگرام: @AMORYG"}
 });
+
+
+// Scroll progress — lightweight, frame-synced
+const progress=$("#scrollProgress i");
+let progressQueued=false;
+const updateProgress=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const amount=max>0?scrollY/max:0;
+  if(progress)progress.style.transform="scaleX("+Math.max(0,Math.min(1,amount))+")";
+  progressQueued=false;
+};
+addEventListener("scroll",()=>{if(!progressQueued){progressQueued=true;requestAnimationFrame(updateProgress)}},{passive:true});
+updateProgress();
+
+// Subtle 3D card tilt + pointer spotlight (desktop only)
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduced){
+  $$(".work-card").forEach(card=>{
+    card.addEventListener("pointermove",e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty("--mx",(x*100)+"%");
+      card.style.setProperty("--my",(y*100)+"%");
+      card.style.transform="perspective(900px) rotateX("+((.5-y)*3.2)+"deg) rotateY("+((x-.5)*3.2)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave",()=>{card.style.transform="";card.style.removeProperty("--mx");card.style.removeProperty("--my")});
+  });
+}
+
+// Keep the active section reflected in the navigation
+if("IntersectionObserver"in window){
+  const sectionObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id=entry.target.id;
+        $$(".nav a").forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+id));
+      }
+    });
+  },{rootMargin:"-35% 0px -55% 0px",threshold:0});
+  ["about","work","now","contact"].forEach(id=>{const section=$("#"+id);if(section)sectionObserver.observe(section)});
+}
