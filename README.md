@@ -16,7 +16,7 @@ Create a Static Site connected to this repository on branch `main`. Leave the bu
 
 ## Customize
 - Edit the Persian text and social links in `index.html`.
-- Add or replace project cards in the section with id `projects`.
+- Add or replace project cards in the section with id `work`.
 - Change colors and fonts in the CSS variables at the top of `style.css`.
 - Change the copied Telegram handle in `script.js` and the matching button text in `index.html`.
 
