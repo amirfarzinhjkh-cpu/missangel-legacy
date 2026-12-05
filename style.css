@@ -98,3 +98,10 @@
 @media(prefers-reduced-motion:reduce){
   .hero-title .title-line{animation:none;transform:none;opacity:1}
 }
+
+
+/* Readability and audit refinements */
+.hero-gridline{background:none}
+.availability-dot,.live-status i,.scroll-progress i{box-shadow:none}
+.section-index,.section-label,.work-type,.work-status,.contact-index,.contact-handle,.footer-note,.back-top{font-size:11px}
+.now-item em,.manifesto-caption{font-size:10px}
