@@ -1,44 +1,141 @@
 <!doctype html>
-<html lang="fa">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <title>AMORYG</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      min-width: 100%;
-      height: 100%;
-      min-height: 100%;
-      margin: 0;
-      background: #000;
-    }
-    body {
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-    main {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      background: #000;
-    }
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title></title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+body{display:grid;place-items:center}
+canvas{display:block;width:100vw;height:100vh;touch-action:pan-y}
+</style>
 </head>
 <body>
-  <main>
-    <img src="./eye.webp" alt="">
-  </main>
+<canvas id="eye" aria-label="An eye that follows your pointer"></canvas>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('eye'),ctx=canvas.getContext('2d',{alpha:false});
+let w=0,h=0,dpr=1,px=.5,py=.5,sx=.5,sy=.5,raf=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);
+ w=innerWidth;h=innerHeight;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize',resize,{passive:true});
+function pointer(x,y){
+ px=clamp(x/w,0,1);py=clamp(y/h,0,1);
+}
+addEventListener('pointermove',e=>pointer(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>pointer(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>{if(e.touches[0])pointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+function ellipse(x,y,rx,ry,fill){
+ ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+}
+function render(){
+ raf=requestAnimationFrame(render);
+ sx+=(px-sx)*.105;sy+=(py-sy)*.105;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+ const scale=Math.min(w/980,h/610,1.18);
+ const ew=Math.min(w*.91,900*scale),eh=ew*.43;
+ const cx=w/2,cy=h/2;
+ ctx.save();ctx.translate(cx,cy);ctx.scale(ew/900,eh/387);
+ const W=900,H=387;
+ // Soft ambient depth behind the eye
+ let glow=ctx.createRadialGradient(450,190,45,450,190,480);
+ glow.addColorStop(0,'rgba(32,36,42,.42)');glow.addColorStop(.52,'rgba(12,14,18,.2)');glow.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.fillStyle=glow;ctx.fillRect(-40,-20,980,430);
+ // Sculpted eyelid and orbital shadow
+ ctx.save();
+ ctx.shadowColor='rgba(0,0,0,.95)';ctx.shadowBlur=42;ctx.shadowOffsetY=18;
+ ctx.beginPath();ctx.moveTo(32,194);ctx.bezierCurveTo(180,22,330,5,450,14);ctx.bezierCurveTo(600,7,755,65,868,194);ctx.bezierCurveTo(715,351,590,379,450,377);ctx.bezierCurveTo(300,382,155,330,32,194);ctx.closePath();
+ let skin=ctx.createLinearGradient(0,0,0,390);skin.addColorStop(0,'#302d30');skin.addColorStop(.22,'#777276');skin.addColorStop(.48,'#171719');skin.addColorStop(.78,'#555055');skin.addColorStop(1,'#181719');
+ ctx.fillStyle=skin;ctx.fill();ctx.restore();
+ // Eyeball almond shape
+ ctx.save();
+ ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);ctx.bezierCurveTo(724,309,586,348,450,349);ctx.bezierCurveTo(300,350,166,305,42,194);ctx.closePath();
+ ctx.clip();
+ let sclera=ctx.createRadialGradient(460,177,28,450,194,430);
+ sclera.addColorStop(0,'#fffdfb');sclera.addColorStop(.48,'#e6e2df');sclera.addColorStop(.8,'#aaa5a5');sclera.addColorStop(1,'#39363b');
+ ctx.fillStyle=sclera;ctx.fillRect(0,0,900,390);
+ // Fine scleral vessels
+ for(let i=0;i<48;i++){
+  const side=i%2===0?-1:1,baseX=side<0?65:835,baseY=105+(i*37)%190;
+  ctx.beginPath();ctx.moveTo(baseX,baseY);
+  let x=baseX,y=baseY;
+  for(let j=0;j<4;j++){x+=side*(12+(i*j)%14);y+=(Math.sin(i*2+j*1.7))*5;ctx.lineTo(x,y)}
+  ctx.strokeStyle='rgba(133,48,55,'+(.055+(i%5)*.012)+')';ctx.lineWidth=.6+(i%3)*.25;ctx.stroke();
+ }
+ // Eye gaze direction, constrained to the eyeball
+ const dx=(sx-.5)*2,dy=(sy-.5)*2;
+ const irisX=450+dx*76,irisY=194+dy*34;
+ const ir=119;
+ // Iris outer cast shadow
+ ellipse(irisX,irisY,ir+9,ir+9,'rgba(0,0,0,.58)');
+ let iris=ctx.createRadialGradient(irisX-22,irisY-30,10,irisX,irisY,ir);
+ iris.addColorStop(0,'#b9a47a');iris.addColorStop(.24,'#75613e');iris.addColorStop(.48,'#43351f');iris.addColorStop(.73,'#171a17');iris.addColorStop(1,'#050708');
+ ellipse(irisX,irisY,ir,ir,iris);
+ // Iris crypts and radial collagen fibres
+ for(let i=0;i<720;i++){
+  const a=i*Math.PI*2/720+(Math.sin(i*12.989)*.004);
+  const inner=27+((i*37)%31),outer=ir-4-((i*17)%19);
+  const bend=Math.sin(i*2.4)*.035;
+  ctx.beginPath();ctx.moveTo(irisX+Math.cos(a)*inner,irisY+Math.sin(a)*inner);
+  ctx.quadraticCurveTo(irisX+Math.cos(a+bend)*(outer*.62),irisY+Math.sin(a+bend)*(outer*.62),irisX+Math.cos(a+bend*.3)*outer,irisY+Math.sin(a+bend*.3)*outer);
+  const n=i%7;
+  ctx.strokeStyle=n===0?'rgba(207,178,119,.48)':n<3?'rgba(174,145,91,.32)':'rgba(9,13,12,.42)';
+  ctx.lineWidth=n===0?1.25:.55+(i%3)*.22;ctx.stroke();
+ }
+ // Limbal ring and iris contraction rings
+ ctx.beginPath();ctx.arc(irisX,irisY,ir-2,0,Math.PI*2);ctx.strokeStyle='rgba(2,5,7,.9)';ctx.lineWidth=5;ctx.stroke();
+ for(let r=42;r<91;r+=7){ctx.beginPath();ctx.ellipse(irisX,irisY,r,r*(.97+(r%3)*.006),0,0,Math.PI*2);ctx.strokeStyle='rgba(205,174,113,.12)';ctx.lineWidth=1.3;ctx.stroke()}
+ // Pupil with deep optical falloff
+ let pupil=ctx.createRadialGradient(irisX-7,irisY-9,2,irisX,irisY,43);
+ pupil.addColorStop(0,'#000');pupil.addColorStop(.75,'#010203');pupil.addColorStop(1,'#090b0c');
+ ellipse(irisX,irisY,43,43,pupil);
+ // Corneal spherical sheen
+ let sheen=ctx.createRadialGradient(irisX-40,irisY-54,2,irisX-12,irisY-28,154);
+ sheen.addColorStop(0,'rgba(255,255,255,.36)');sheen.addColorStop(.22,'rgba(255,255,255,.09)');sheen.addColorStop(1,'rgba(255,255,255,0)');
+ ellipse(irisX-10,irisY-12,ir*.93,ir*.93,sheen);
+ // Reflected softbox and small catchlights
+ ctx.save();ctx.translate(irisX-43,irisY-58);ctx.rotate(-.42);
+ let refl=ctx.createRadialGradient(0,0,1,0,0,38);refl.addColorStop(0,'rgba(255,255,255,.95)');refl.addColorStop(.35,'rgba(255,255,255,.48)');refl.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=refl;ctx.beginPath();ctx.ellipse(0,0,17,34,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ ellipse(irisX+34,irisY+40,5,7,'rgba(255,255,255,.48)');
+ // Eyelid edges, tearline and wet highlights
+ ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);
+ ctx.strokeStyle='rgba(20,14,16,.92)';ctx.lineWidth=13;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);
+ ctx.strokeStyle='rgba(235,224,220,.68)';ctx.lineWidth=2.2;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,336,324,350,450,349);ctx.bezierCurveTo(590,348,736,309,858,194);
+ ctx.strokeStyle='rgba(69,43,48,.9)';ctx.lineWidth=8;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(56,204);ctx.bezierCurveTo(210,330,330,341,450,340);ctx.bezierCurveTo(600,339,730,303,845,204);
+ ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.stroke();
+ ctx.restore();
+ // Upper lid volume and skin folds
+ ctx.beginPath();ctx.moveTo(30,193);ctx.bezierCurveTo(180,24,330,0,450,10);ctx.bezierCurveTo(620,0,760,65,872,193);
+ ctx.strokeStyle='rgba(5,4,6,.9)';ctx.lineWidth=27;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(70,135);ctx.bezierCurveTo(260,8,630,2,828,136);
+ ctx.strokeStyle='rgba(175,163,166,.2)';ctx.lineWidth=3;ctx.stroke();
+ // Fine lashes along upper lid
+ for(let i=0;i<82;i++){
+  const t=i/81,x=50+t*800,y=194-155*Math.sin(Math.PI*t)-8;
+  const len=10+(Math.sin(i*4.7)+1)*8;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-4,y-len*.6,x-9-(t-.5)*8,y-len);
+  ctx.strokeStyle='rgba(5,4,5,'+(.42+(i%4)*.1)+')';ctx.lineWidth=.8+(i%3)*.35;ctx.stroke();
+ }
+ // Tear duct subtle pink
+ let duct=ctx.createRadialGradient(52,194,2,52,194,37);duct.addColorStop(0,'rgba(160,79,83,.62)');duct.addColorStop(1,'rgba(160,79,83,0)');
+ ellipse(55,194,34,25,duct);
+ ctx.restore();
+}
+resize();render();
+})();
+</script>
 </body>
 </html>
