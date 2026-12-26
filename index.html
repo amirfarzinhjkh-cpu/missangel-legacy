@@ -1,140 +1,122 @@
 <!doctype html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e10">
+<meta name="description" content="VESPERA؛ آرشیوی روایی و تعاملی درباره هفت گناه کبیر، اسطوره‌ها و روان انسان.">
+<title>VESPERA — هفت گناه کبیر</title>
 <style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
-body{display:grid;place-items:center}
-canvas{display:block;width:100vw;height:100vh;touch-action:pan-y}
+:root{--bg:#100e10;--panel:#191518;--panel2:#211b20;--ink:#eee7df;--muted:#a99da0;--line:#49363d;--red:#8f2938;--gold:#b69a70;--serif:Georgia,"Times New Roman",serif;--sans:Tahoma,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.9}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}.serif{font-family:var(--serif);font-weight:400}.topbar{height:78px;border-bottom:1px solid #34272d;display:flex;align-items:center;position:relative;z-index:10;background:#100e10e8;backdrop-filter:blur(12px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:var(--serif);font-size:1.55rem;letter-spacing:.22em;direction:ltr;color:#e8d9c6}.brand small{display:block;font: .58rem var(--sans);letter-spacing:.25em;color:var(--muted);text-align:center;margin-top:-7px}.navlinks{display:flex;gap:28px;color:#c3b8b5;font-size:.82rem}.navlinks a:hover{color:var(--gold)}.nav-cta{border:1px solid #76505a;padding:8px 16px;color:#e8d9c6;font-size:.78rem;background:transparent}.hero{min-height:660px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:70px 0 86px;position:relative}.hero-copy{position:relative;z-index:2}.hero h1{font:clamp(3.8rem,8vw,7.4rem)/.98 var(--serif);direction:ltr;text-align:right;letter-spacing:.03em;margin:20px 0 26px;color:#e9dfd4}.hero h1 span{display:block;color:var(--red);font-size:.47em;letter-spacing:.16em;margin-top:18px}.hero p{max-width:540px;color:#b7aaab;font-size:1rem;line-height:2.2}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{padding:12px 22px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:.82rem;transition:.25s}.btn:hover{background:#aa3548;transform:translateY(-2px)}.btn.ghost{background:transparent;border-color:#65515a;color:#d7c9c3}.hero-art{height:480px;display:grid;place-items:center;position:relative}.arch{width:min(390px,90%);height:440px;border:1px solid #70545a;border-bottom:0;border-radius:48% 48% 0 0;position:relative;display:grid;place-items:center;box-shadow:0 0 80px #711e3024,inset 0 0 65px #7e24321c}.arch:before{content:"";position:absolute;inset:18px 18px 0;border:1px solid #4b353d;border-bottom:0;border-radius:48% 48% 0 0}.sigil{width:190px;height:190px;border:1px solid #9b795e;border-radius:50%;display:grid;place-items:center;color:#b69a70;font:5rem var(--serif);position:relative;box-shadow:0 0 50px #9b263222}.sigil:before,.sigil:after{content:"";position:absolute;inset:-18px;border:1px solid #69434a;border-radius:50%;transform:rotate(45deg)}.sigil:after{transform:rotate(-45deg)}.orbit{position:absolute;width:470px;height:470px;border:1px dashed #61464e;border-radius:50%;opacity:.45;animation:spin 70s linear infinite}.orbit:before,.orbit:after{content:"✦";position:absolute;color:var(--gold);font-size:18px}.orbit:before{top:42px;right:70px}.orbit:after{bottom:55px;left:45px}@keyframes spin{to{transform:rotate(360deg)}}.hero-note{position:absolute;bottom:5px;left:4%;font:italic .8rem var(--serif);color:#927f80;direction:ltr}
+.section{padding:90px 0;border-top:1px solid #30252a}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}.section h2{font:clamp(2.2rem,4vw,3.5rem) var(--serif);margin:8px 0;color:#e6dacf}.section-head p{max-width:460px;color:var(--muted);font-size:.88rem;margin:0}.sins-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sin-card{min-height:255px;text-align:right;background:linear-gradient(155deg,#241b20,#151215 75%);border:1px solid #49353d;padding:22px;position:relative;overflow:hidden;transition:.3s}.sin-card:hover{transform:translateY(-5px);border-color:#9b5b66;box-shadow:0 18px 40px #0005}.sin-card:after{content:attr(data-mark);position:absolute;left:10px;bottom:-45px;font:9rem var(--serif);color:#6d303b22;pointer-events:none}.sin-top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:1rem var(--serif);direction:ltr}.sin-icon{font:2rem var(--serif);color:#b18c77}.sin-card h3{font:1.65rem var(--serif);margin:24px 0 2px}.sin-card .latin{direction:ltr;text-align:right;letter-spacing:.18em;color:#a78382;font-size:.68rem}.sin-card p{font-size:.8rem;color:#a99da0;margin:14px 0 0;max-width:230px}.read{display:inline-block;margin-top:18px;color:#d2b58c;font-size:.75rem;border-bottom:1px solid #76545a;padding-bottom:3px}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}.quote-panel{border:1px solid #5a4148;padding:34px;background:linear-gradient(145deg,#241a20,#151215);position:relative}.quote-panel:before{content:"“";font:6rem var(--serif);color:#8d3c4a;position:absolute;top:-25px;right:25px}.quote-panel blockquote{font:1.65rem/1.8 var(--serif);margin:20px 0;color:#e4d8cf}.quote-panel small{color:var(--gold)}.copy h2{margin-top:8px}.copy p{color:#b5a9a8;font-size:.9rem}.copy ul{padding-right:18px;color:#c4b7b2;font-size:.86rem}.copy li{margin:8px 0}.quiz{background:linear-gradient(145deg,#1c171b,#120f12);border:1px solid #59414a;padding:36px;max-width:800px;margin:auto}.quiz-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:.75rem}.progress{height:2px;background:#49363d;margin:20px 0 28px}.progress span{display:block;height:100%;background:var(--red);width:0;transition:.3s}.quiz h3{font:1.6rem var(--serif);margin:0 0 24px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#211b20;border:1px solid #49363d;color:#d7ccca;text-align:right;padding:14px 16px;font-size:.83rem;transition:.2s}.answer:hover{border-color:var(--gold);background:#2a2026}.answer:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.quiz-result{display:none;text-align:center;padding:20px 0}.quiz-result h3{font:2.5rem var(--serif);color:var(--gold)}.quiz-result p{color:#c4b7b2}.quiz-result button{margin-top:12px}
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.archive-item{border-top:1px solid #72515b;padding:22px 4px}.archive-item .num{font:1.8rem var(--serif);color:#9b626c;direction:ltr}.archive-item h3{font:1.25rem var(--serif);margin:8px 0}.archive-item p{font-size:.82rem;color:var(--muted);margin:0}
+.footer{border-top:1px solid #392b31;padding:34px 0 44px;color:#897d80;font-size:.75rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer .brand{font-size:1.1rem}.modal{position:fixed;inset:0;z-index:30;background:#080708eF;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(680px,100%);max-height:85vh;overflow:auto;background:#1a1519;border:1px solid #79515b;padding:34px;position:relative;box-shadow:0 30px 100px #000}.close{position:absolute;top:12px;left:14px;border:0;background:none;color:#d4c7c0;font-size:1.5rem}.modal-box .latin{direction:ltr;letter-spacing:.2em;color:var(--gold);font-size:.7rem}.modal-box h2{font:2.7rem var(--serif);margin:8px 0 18px}.modal-box p{color:#c1b4b2}.modal-box .symbol{font:4rem var(--serif);color:#a46b71;float:left;margin:0 20px 12px 0}.modal-box .reflection{border-right:2px solid var(--red);padding-right:15px;color:#d4c2b7;margin-top:25px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:10px;padding-top:65px}.hero-art{height:390px;order:-1}.arch{height:350px;width:300px}.orbit{width:350px;height:350px}.sigil{width:145px;height:145px;font-size:4rem}.hero h1{font-size:5rem}.sins-grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:35px}.navlinks{gap:14px}.archive-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.topbar{height:66px}.navlinks{display:none}.nav-cta{padding:7px 10px}.brand{font-size:1.3rem}.hero{min-height:auto;padding:45px 0 65px}.hero-art{height:300px}.arch{height:275px;width:235px}.arch:before{inset:12px 12px 0}.orbit{width:285px;height:285px}.sigil{width:115px;height:115px;font-size:3.3rem}.hero h1{font-size:4rem}.hero p{font-size:.9rem}.hero-note{left:0;font-size:.7rem}.section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:12px}.sins-grid{gap:9px}.sin-card{padding:15px;min-height:225px}.sin-card h3{font-size:1.35rem;margin-top:18px}.sin-card p{font-size:.73rem}.sin-icon{font-size:1.5rem}.answers{grid-template-columns:1fr}.quiz{padding:22px 17px}.archive-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.modal-box{padding:27px 20px}.modal-box h2{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="eye" aria-label="چشمی که حرکت اشاره‌گر را دنبال می‌کند"></canvas>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="VESPERA home">VESPERA<small>THE SEVEN SINS ARCHIVE</small></a>
+  <nav class="navlinks" aria-label="ناوبری اصلی"><a href="#sins">هفت گناه</a><a href="#meaning">درون تاریکی</a><a href="#test">آزمون</a><a href="#archive">آرشیو</a></nav>
+  <a class="nav-cta" href="#test">ورود به آزمون</a>
+ </div>
+</header>
+<main>
+<section class="wrap hero" id="home">
+ <div class="hero-copy">
+  <div class="eyebrow">An archive of the human shadow · MMXXVI</div>
+  <h1>VESPERA<span>هفت گناه کبیر</span></h1>
+  <p>در هر انسان، اتاقی هست که درش را به روی دیگران بسته است. اینجا آرشیوی است برای شناخت هفت سایه؛ نه برای محکوم‌کردن، بلکه برای دیدن آن‌چه معمولاً پنهان می‌ماند.</p>
+  <div class="hero-actions"><a class="btn" href="#sins">ورود به هفت قلمرو</a><a class="btn ghost" href="#meaning">خواندن پیش‌درآمد</a></div>
+ </div>
+ <div class="hero-art" aria-label="نشان هندسی درون یک طاق گوتیک">
+  <div class="orbit"></div><div class="arch"><div class="sigil">✶</div></div>
+  <div class="hero-note">SEVEN DOORS. ONE HUMAN SOUL.</div>
+ </div>
+</section>
+<section class="section" id="sins">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">The seven chambers</div><h2>هفت قلمرو</h2></div><p>هر گناه، روایتی مستقل و نمادی کهن دارد. یکی را انتخاب کن تا پرونده‌اش گشوده شود.</p></div>
+  <div class="sins-grid" id="sinsGrid">
+   <button class="sin-card" data-sin="0" data-mark="I"><div class="sin-top"><span>01 / I</span><span class="sin-icon">♛</span></div><h3>غرور</h3><div class="latin">PRIDE</div><p>وقتی تصویر خویش، از حقیقت بزرگ‌تر می‌شود.</p><span class="read">گشودن پرونده ←</span></button>
+   <button class="sin-card" data-sin="1" data-mark="II"><div class="sin-top"><span>02 / II</span><span class="sin-icon">◈</span></div><h3>حسادت</h3><div class="latin">ENVY</div><p>نگاه‌کردن به داشتهٔ دیگری تا فراموش‌کردن داشتهٔ خود.</p><span class="read">گشودن پرونده ←</span></button>
+   <button class="sin-card" data-sin="2" data-mark="III"><div class="sin-top"><span>03 / III</span><span class="sin-icon">⚔</span></div><h3>خشم</h3><div class="latin">WRATH</div><p>آتشِ زخمی که پیش از فهمیده‌شدن، شعله می‌کشد.</p><span class="read">گشودن پرونده ←</span></button>
+   <button class="sin-card" data-sin="3" data-mark="IV"><div class="sin-top"><span>04 / IV</span><span class="sin-icon">☾</span></div><h3>تنبلی</h3><div class="latin">SLOTH</div><p>تعویقِ آرامی که فاصلهٔ رؤیا و عمل را بیشتر می‌کند.</p><span class="read">گشودن پرونده ←</span></button>
+   <button class="sin-card" data-sin="4" data-mark="V"><div class="sin-top"><span>05 / V</span><span class="sin-icon">♜</span></div><h3>طمع</h3><div class="latin">GREED</div><p>خواستنِ بیشتر، حتی وقتی کافی‌بودن از یاد رفته است.</p><span class="read">گشودن پرونده ←</span></button>
+   <button class="sin-card" data-sin="5" data-mark="VI"><div class="sin-top"><span>06 / VI</span><span class="sin-icon">♧</span></div><h3>شکم‌پرستی</h3><div class="latin">GLUTTONY</div><p>جست‌وجوی سیری در چیزی که قرار نیست خلأ را پر کند.</p><span class="read">گشودن پرونده ←</span></button>
+   <button class="sin-card" data-sin="6" data-mark="VII"><div class="sin-top"><span>07 / VII</span><span class="sin-icon">❦</span></div><h3>شهوت</h3><div class="latin">LUST</div><p>میلِ بی‌مهار؛ وقتی خواستن، دیگری را به شیء بدل می‌کند.</p><span class="read">گشودن پرونده ←</span></button>
+  </div>
+ </div>
+</section>
+<section class="section" id="meaning">
+ <div class="wrap split">
+  <div class="quote-panel"><blockquote>تاریکی همیشه دشمن نیست؛ گاهی تنها چیزی است که حقیقت را بی‌پرده نشان می‌دهد.</blockquote><small>— یادداشت شمارهٔ ۰۰۷، آرشیو وسپرا</small></div>
+  <div class="copy"><div class="eyebrow">Beyond good and evil</div><h2>این‌جا قرار نیست قضاوت شوی.</h2><p>هفت گناه کبیر در سنت‌های اخلاقی و ادبی، نام‌هایی برای الگوهای افراطیِ میل و رفتارند. در VESPERA آن‌ها را از زاویهٔ اسطوره، ادبیات و روان‌شناسی عمومی بررسی می‌کنیم؛ نه به‌عنوان برچسبی قطعی برای شخصیت انسان.</p><ul><li>روایت و نمادشناسی هر گناه</li><li>نگاه انتقادی به انگیزه‌ها و پیامدها</li><li>پرسش‌هایی برای خوداندیشی، نه تشخیص روان‌شناختی</li></ul></div>
+ </div>
+</section>
+<section class="section" id="test">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">A mirror, not a verdict</div><h2>آزمون سایه‌ها</h2></div><p>به پنج موقعیت فرضی پاسخ بده. نتیجه فقط بازتابی سرگرم‌کننده از انتخاب‌های همین آزمون است.</p></div>
+  <div class="quiz">
+   <div id="quizBody">
+    <div class="quiz-head"><span id="qStep">پرسش ۱ از ۵</span><span>VESPERA / REFLECTION</span></div>
+    <div class="progress"><span id="qProgress"></span></div>
+    <h3 id="qTitle">وقتی کسی موفقیتی به دست می‌آورد که تو آرزویش را داشتی، چه واکنشی در تو پررنگ‌تر است؟</h3>
+    <div class="answers" id="qAnswers"></div>
+   </div>
+   <div class="quiz-result" id="quizResult" aria-live="polite"><div class="eyebrow">Your reflection</div><h3 id="resultTitle"></h3><p id="resultText"></p><button class="btn ghost" id="restartQuiz">شروع دوباره</button></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="archive">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Fragments from the archive</div><h2>یادداشت‌های ممنوعه</h2></div><p>چند اصل برای خواندن این جهان؛ روایت‌هایی که پاسخ نهایی نمی‌دهند، اما پرسش بهتری می‌سازند.</p></div>
+  <div class="archive-grid">
+   <article class="archive-item"><div class="num">01</div><h3>نام‌گذاری سایه</h3><p>دیدن یک گرایش، به معنای تعریف تمام هویت انسان نیست.</p></article>
+   <article class="archive-item"><div class="num">02</div><h3>ریشهٔ میل</h3><p>پشت هر افراط، ممکن است ترس، نیاز، عادت یا تجربه‌ای متفاوت باشد.</p></article>
+   <article class="archive-item"><div class="num">03</div><h3>قدرت انتخاب</h3><p>شناخت الگوها زمانی ارزشمند است که امکان انتخابی آگاهانه‌تر بسازد.</p></article>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><div class="brand">VESPERA</div><div>آرشیوی دربارهٔ هفت سایهٔ انسان</div></div><div>یک تجربهٔ روایی و تعاملی · نسخهٔ نخست · ۲۰۲۶</div></div></footer>
+<div class="modal" id="sinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box"><button class="close" id="closeModal" aria-label="بستن">×</button><div class="symbol" id="modalSymbol"></div><div class="latin" id="modalLatin"></div><h2 id="modalTitle"></h2><p id="modalDesc"></p><p id="modalOrigin"></p><div class="reflection" id="modalReflection"></div></div>
+</div>
 <script>
-(()=>{
-'use strict';
-const canvas=document.getElementById('eye'),ctx=canvas.getContext('2d',{alpha:false});
-let w=0,h=0,dpr=1,px=.5,py=.5,sx=.5,sy=.5,raf=0;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function resize(){
- dpr=Math.min(devicePixelRatio||1,2);
- w=innerWidth;h=innerHeight;
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-addEventListener('resize',resize,{passive:true});
-function pointer(x,y){
- px=clamp(x/w,0,1);py=clamp(y/h,0,1);
-}
-addEventListener('pointermove',e=>pointer(e.clientX,e.clientY),{passive:true});
-addEventListener('pointerdown',e=>pointer(e.clientX,e.clientY),{passive:true});
-addEventListener('touchmove',e=>{if(e.touches[0])pointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-function ellipse(x,y,rx,ry,fill){
- ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
-}
-function render(){
- raf=requestAnimationFrame(render);
- sx+=(px-sx)*.105;sy+=(py-sy)*.105;
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
- const scale=Math.min(w/980,h/610,1.18);
- const ew=Math.min(w*.91,900*scale),eh=ew*.43;
- const cx=w/2,cy=h/2;
- ctx.save();ctx.translate(cx,cy);ctx.scale(ew/900,eh/387);
- const W=900,H=387;
- // Soft ambient depth behind the eye
- let glow=ctx.createRadialGradient(450,190,45,450,190,480);
- glow.addColorStop(0,'rgba(32,36,42,.42)');glow.addColorStop(.52,'rgba(12,14,18,.2)');glow.addColorStop(1,'rgba(0,0,0,0)');
- ctx.fillStyle=glow;ctx.fillRect(-40,-20,980,430);
- // Sculpted eyelid and orbital shadow
- ctx.save();
- ctx.shadowColor='rgba(0,0,0,.95)';ctx.shadowBlur=42;ctx.shadowOffsetY=18;
- ctx.beginPath();ctx.moveTo(32,194);ctx.bezierCurveTo(180,22,330,5,450,14);ctx.bezierCurveTo(600,7,755,65,868,194);ctx.bezierCurveTo(715,351,590,379,450,377);ctx.bezierCurveTo(300,382,155,330,32,194);ctx.closePath();
- let skin=ctx.createLinearGradient(0,0,0,390);skin.addColorStop(0,'#302d30');skin.addColorStop(.22,'#777276');skin.addColorStop(.48,'#171719');skin.addColorStop(.78,'#555055');skin.addColorStop(1,'#181719');
- ctx.fillStyle=skin;ctx.fill();ctx.restore();
- // Eyeball almond shape
- ctx.save();
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);ctx.bezierCurveTo(724,309,586,348,450,349);ctx.bezierCurveTo(300,350,166,305,42,194);ctx.closePath();
- ctx.clip();
- let sclera=ctx.createRadialGradient(460,177,28,450,194,430);
- sclera.addColorStop(0,'#fffdfb');sclera.addColorStop(.48,'#e6e2df');sclera.addColorStop(.8,'#aaa5a5');sclera.addColorStop(1,'#39363b');
- ctx.fillStyle=sclera;ctx.fillRect(0,0,900,390);
- // Fine scleral vessels
- for(let i=0;i<48;i++){
-  const side=i%2===0?-1:1,baseX=side<0?65:835,baseY=105+(i*37)%190;
-  ctx.beginPath();ctx.moveTo(baseX,baseY);
-  let x=baseX,y=baseY;
-  for(let j=0;j<4;j++){x+=side*(12+(i*j)%14);y+=(Math.sin(i*2+j*1.7))*5;ctx.lineTo(x,y)}
-  ctx.strokeStyle='rgba(133,48,55,'+(.055+(i%5)*.012)+')';ctx.lineWidth=.6+(i%3)*.25;ctx.stroke();
- }
- // Eye gaze direction, constrained to the eyeball
- const dx=(sx-.5)*2,dy=(sy-.5)*2;
- const irisX=450+dx*76,irisY=194+dy*34;
- const ir=119;
- // Iris outer cast shadow
- ellipse(irisX,irisY,ir+9,ir+9,'rgba(0,0,0,.58)');
- let iris=ctx.createRadialGradient(irisX-22,irisY-30,10,irisX,irisY,ir);
- iris.addColorStop(0,'#b9a47a');iris.addColorStop(.24,'#75613e');iris.addColorStop(.48,'#43351f');iris.addColorStop(.73,'#171a17');iris.addColorStop(1,'#050708');
- ellipse(irisX,irisY,ir,ir,iris);
- // Iris crypts and radial collagen fibres
- for(let i=0;i<720;i++){
-  const a=i*Math.PI*2/720+(Math.sin(i*12.989)*.004);
-  const inner=27+((i*37)%31),outer=ir-4-((i*17)%19);
-  const bend=Math.sin(i*2.4)*.035;
-  ctx.beginPath();ctx.moveTo(irisX+Math.cos(a)*inner,irisY+Math.sin(a)*inner);
-  ctx.quadraticCurveTo(irisX+Math.cos(a+bend)*(outer*.62),irisY+Math.sin(a+bend)*(outer*.62),irisX+Math.cos(a+bend*.3)*outer,irisY+Math.sin(a+bend*.3)*outer);
-  const n=i%7;
-  ctx.strokeStyle=n===0?'rgba(207,178,119,.48)':n<3?'rgba(174,145,91,.32)':'rgba(9,13,12,.42)';
-  ctx.lineWidth=n===0?1.25:.55+(i%3)*.22;ctx.stroke();
- }
- // Limbal ring and iris contraction rings
- ctx.beginPath();ctx.arc(irisX,irisY,ir-2,0,Math.PI*2);ctx.strokeStyle='rgba(2,5,7,.9)';ctx.lineWidth=5;ctx.stroke();
- for(let r=42;r<91;r+=7){ctx.beginPath();ctx.ellipse(irisX,irisY,r,r*(.97+(r%3)*.006),0,0,Math.PI*2);ctx.strokeStyle='rgba(205,174,113,.12)';ctx.lineWidth=1.3;ctx.stroke()}
- // Pupil with deep optical falloff
- let pupil=ctx.createRadialGradient(irisX-7,irisY-9,2,irisX,irisY,43);
- pupil.addColorStop(0,'#000');pupil.addColorStop(.75,'#010203');pupil.addColorStop(1,'#090b0c');
- ellipse(irisX,irisY,43,43,pupil);
- // Corneal spherical sheen
- let sheen=ctx.createRadialGradient(irisX-40,irisY-54,2,irisX-12,irisY-28,154);
- sheen.addColorStop(0,'rgba(255,255,255,.36)');sheen.addColorStop(.22,'rgba(255,255,255,.09)');sheen.addColorStop(1,'rgba(255,255,255,0)');
- ellipse(irisX-10,irisY-12,ir*.93,ir*.93,sheen);
- // Reflected softbox and small catchlights
- ctx.save();ctx.translate(irisX-43,irisY-58);ctx.rotate(-.42);
- let refl=ctx.createRadialGradient(0,0,1,0,0,38);refl.addColorStop(0,'rgba(255,255,255,.95)');refl.addColorStop(.35,'rgba(255,255,255,.48)');refl.addColorStop(1,'rgba(255,255,255,0)');
- ctx.fillStyle=refl;ctx.beginPath();ctx.ellipse(0,0,17,34,0,0,Math.PI*2);ctx.fill();ctx.restore();
- ellipse(irisX+34,irisY+40,5,7,'rgba(255,255,255,.48)');
- // Eyelid edges, tearline and wet highlights
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);
- ctx.strokeStyle='rgba(20,14,16,.92)';ctx.lineWidth=13;ctx.stroke();
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);
- ctx.strokeStyle='rgba(235,224,220,.68)';ctx.lineWidth=2.2;ctx.stroke();
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,336,324,350,450,349);ctx.bezierCurveTo(590,348,736,309,858,194);
- ctx.strokeStyle='rgba(69,43,48,.9)';ctx.lineWidth=8;ctx.stroke();
- ctx.beginPath();ctx.moveTo(56,204);ctx.bezierCurveTo(210,330,330,341,450,340);ctx.bezierCurveTo(600,339,730,303,845,204);
- ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.stroke();
- ctx.restore();
- // Upper lid volume and skin folds
- ctx.beginPath();ctx.moveTo(30,193);ctx.bezierCurveTo(180,24,330,0,450,10);ctx.bezierCurveTo(620,0,760,65,872,193);
- ctx.strokeStyle='rgba(5,4,6,.9)';ctx.lineWidth=27;ctx.stroke();
- ctx.beginPath();ctx.moveTo(70,135);ctx.bezierCurveTo(260,8,630,2,828,136);
- ctx.strokeStyle='rgba(175,163,166,.2)';ctx.lineWidth=3;ctx.stroke();
- // Fine lashes along upper lid
- for(let i=0;i<82;i++){
-  const t=i/81,x=50+t*800,y=194-155*Math.sin(Math.PI*t)-8;
-  const len=10+(Math.sin(i*4.7)+1)*8;
-  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-4,y-len*.6,x-9-(t-.5)*8,y-len);
-  ctx.strokeStyle='rgba(5,4,5,'+(.42+(i%4)*.1)+')';ctx.lineWidth=.8+(i%3)*.35;ctx.stroke();
- }
- // Tear duct subtle pink
- let duct=ctx.createRadialGradient(52,194,2,52,194,37);duct.addColorStop(0,'rgba(160,79,83,.62)');duct.addColorStop(1,'rgba(160,79,83,0)');
- ellipse(55,194,34,25,duct);
- ctx.restore();
-}
-resize();render();
+(function(){
+"use strict";
+const sins=[
+{name:"غرور",latin:"PRIDE",symbol:"♛",desc:"غرور در این آرشیو لحظه‌ای است که ارزش خویشتن را نه از درون، بلکه از برتری بر دیگران می‌سنجیم. اعتمادبه‌نفس می‌تواند سازنده باشد؛ مسئله جایی آغاز می‌شود که خطاناپذیری را باور کنیم.",origin:"در سنت مسیحیِ قرون وسطی، غرور اغلب سرچشمهٔ دیگر رذیلت‌ها دانسته می‌شد. در ادبیات، چهرهٔ آن گاه پادشاهی است که صدای هشدار را نمی‌شنود.",reflection:"از خود بپرس: آخرین بار چه زمانی پذیرفتن اشتباه برایم دشوارتر از خودِ اشتباه بود؟"},
+{name:"حسادت",latin:"ENVY",symbol:"◈",desc:"حسادت توجه را از مسیر خود به زندگی دیگری می‌برد. گاهی از مقایسه‌ای پنهان می‌آید و گاهی نشانه‌ای است از خواسته‌ای که هنوز برای خود روشن نکرده‌ایم.",origin:"در هنر اروپایی، حسادت بارها با نگاهِ ناآرام و رنگ‌های سرد تصویر شده است؛ چشمی که به جای دیدن جهان، پیوسته دیگری را اندازه می‌گیرد.",reflection:"آیا چیزی که در دیگری تحسین می‌کنم، سرنخی دربارهٔ خواستهٔ واقعی خودم است؟"},
+{name:"خشم",latin:"WRATH",symbol:"⚔",desc:"خشم می‌تواند واکنشی به بی‌عدالتی یا تهدید باشد. وقتی مهار و فهمیده نشود، از نیروی محافظ به نیروی ویرانگر تبدیل می‌شود.",origin:"از تراژدی‌های یونان تا نمایشنامه‌های شکسپیر، خشم نیرویی است که تصمیم‌های کوتاه را به پیامدهای بلند بدل می‌کند.",reflection:"پیش از واکنش، دقیقاً چه چیزی در من زخمی یا تهدید شده است؟"},
+{name:"تنبلی",latin:"SLOTH",symbol:"☾",desc:"تنبلی در معنای سنتی فقط استراحت نیست؛ نوعی کناره‌گیری از مسئولیت و معناست. فرسودگی، افسردگی و نیاز به استراحت را نباید با این مفهوم یکی گرفت.",origin:"در متون کهن، این مفهوم گاهی به بی‌تفاوتی عمیق نسبت به وظیفه و معنا اشاره دارد؛ نه صرفاً کم‌کاری روزمره.",reflection:"آیا واقعاً نمی‌خواهم شروع کنم، یا از دشواری و نتیجهٔ احتمالی می‌ترسم؟"},
+{name:"طمع",latin:"GREED",symbol:"♜",desc:"طمع میل به انباشت و تملک فراتر از نیاز است؛ وعده‌ای که می‌گوید داشتنِ بیشتر سرانجام احساس امنیت می‌آورد، اما نقطهٔ پایان را عقب می‌برد.",origin:"در روایت‌های اخلاقی، طمع بارها در کنار قدرت و فساد آمده است؛ از پادشاهان افسانه‌ای تا معامله‌گران تراژدی‌ها.",reflection:"اگر به خواسته‌ام برسم، چه چیزی واقعاً تغییر می‌کند و چه چیزی همچنان کم خواهد بود؟"},
+{name:"شکم‌پرستی",latin:"GLUTTONY",symbol:"♧",desc:"این مفهوم تاریخی به افراط در مصرف اشاره دارد، نه لذت بردن از غذا یا نیاز طبیعی بدن. گاهی مسئله، استفاده از مصرف برای فرار از احساسات دشوار است.",origin:"در نقاشی‌های تمثیلی قرون وسطی، ضیافت‌های بی‌پایان نمادی از میلِ بی‌مرز و فراموشی اعتدال بودند.",reflection:"در چه لحظه‌هایی به جای روبه‌روشدن با احساس، به مصرف یا حواس‌پرتی پناه می‌برم؟"},
+{name:"شهوت",latin:"LUST",symbol:"❦",desc:"شهوت در این چارچوب، میلِ جنسی یا عاطفیِ بی‌اعتنا به رضایت، مرزها و شأن دیگری است؛ نه خودِ میل یا صمیمیت انسانی.",origin:"در ادبیات و هنر، این گناه اغلب با وسوسه و کشمکش میان میل، اختیار و پیامدهای انتخاب بازنمایی شده است.",reflection:"آیا در خواستنِ دیگری، فردیت، رضایت و مرزهای او را به همان اندازهٔ میل خودم می‌بینم؟"}
+];
+document.querySelectorAll("[data-sin]").forEach(function(card){card.addEventListener("click",function(){const s=sins[Number(card.dataset.sin)];document.getElementById("modalSymbol").textContent=s.symbol;document.getElementById("modalLatin").textContent=s.latin;document.getElementById("modalTitle").textContent=s.name;document.getElementById("modalDesc").textContent=s.desc;document.getElementById("modalOrigin").textContent=s.origin;document.getElementById("modalReflection").textContent=s.reflection;document.getElementById("sinModal").classList.add("open");document.getElementById("closeModal").focus();});});
+const modal=document.getElementById("sinModal");function closeModal(){modal.classList.remove("open");}
+document.getElementById("closeModal").addEventListener("click",closeModal);modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+const questions=[
+{q:"وقتی کسی موفقیتی به دست می‌آورد که تو آرزویش را داشتی، چه واکنشی در تو پررنگ‌تر است؟",a:[["موفقیت خودم را به رخ می‌کشم",0],["مدام خودم را با او مقایسه می‌کنم",1],["از بی‌عدالتی یا شرایط عصبانی می‌شوم",2],["بی‌خیال تلاش خودم می‌شوم",3]]},
+{q:"وقتی به چیزی که می‌خواهی نمی‌رسی، معمولاً چه می‌کنی؟",a:[["فکر می‌کنم حقم بیشتر از این بوده",0],["به داشته‌های دیگران خیره می‌شوم",1],["با شدت واکنش نشان می‌دهم",2],["شروع دوباره را عقب می‌اندازم",3]]},
+{q:"کدام جمله بیشتر به تو نزدیک است؟",a:[["باید بهترین باشم",0],["چرا او دارد و من نه؟",1],["نباید کسی از خط قرمزم عبور کند",2],["بعداً انجامش می‌دهم",3]]},
+{q:"وقتی احساس خلأ یا فشار می‌کنی، بیشتر به کدام سمت می‌روی؟",a:[["تأیید و تحسین دیگران",0],["مقایسه و دنبال‌کردن زندگی دیگران",1],["تخلیهٔ ناگهانی احساسات",2],["پناه‌بردن به سرگرمی و تعویق",3]]},
+{q:"اگر به خواسته‌ای برسی، چه چیزی ممکن است باز هم تو را بی‌قرار نگه دارد؟",a:[["نیاز به تحسین بیشتر",0],["دیدن موفقیت بعدی دیگران",1],["خشم فروخورده",2],["ترس از تلاش بعدی",3]]}
+];
+const extra=[{q:"در برابر پاداش یا لذت فوری چه می‌کنی؟",a:[["می‌خواهم سهم بیشتری داشته باشم",4],["به مصرف یا خوردن پناه می‌برم",5],["میل را بدون مکث دنبال می‌کنم",6],["به تعویق می‌اندازم",3]]},{q:"کدام وسوسه برایت آشناتر است؟",a:[["جمع‌کردن بیشتر، حتی بدون نیاز",4],["پرکردن خلأ با مصرف",5],["خواستن بدون توجه کافی به مرزها",6],["هیچ‌کدام؛ به خودم فرصت می‌دهم",3]]}];
+const allQ=questions.concat(extra.slice(0,0));let step=0;let scores=[0,0,0,0,0,0,0];
+function renderQuestion(){const q=allQ[step];document.getElementById("qStep").textContent="پرسش "+(step+1)+" از "+allQ.length;document.getElementById("qProgress").style.width=((step)/allQ.length*100)+"%";document.getElementById("qTitle").textContent=q.q;const box=document.getElementById("qAnswers");box.innerHTML="";q.a.forEach(function(ans){const b=document.createElement("button");b.className="answer";b.textContent=ans[0];b.addEventListener("click",function(){scores[ans[1]]++;step++;if(step<allQ.length)renderQuestion();else showResult();});box.appendChild(b);});}
+function showResult(){document.getElementById("quizBody").style.display="none";document.getElementById("quizResult").style.display="block";document.getElementById("qProgress").style.width="100%";let max=Math.max.apply(null,scores);let idx=scores.indexOf(max);document.getElementById("resultTitle").textContent=sins[idx].name+" / "+sins[idx].latin;document.getElementById("resultText").textContent="در پاسخ‌های این آزمون، گرایشِ مرتبط با «"+sins[idx].name+"» بیشتر دیده شد. این نتیجه تشخیص، شخصیت‌سنجی معتبر یا تعریف هویت تو نیست؛ فقط نقطهٔ شروعی برای تأمل است. "+sins[idx].reflection;}
+function restart(){step=0;scores=[0,0,0,0,0,0,0];document.getElementById("quizBody").style.display="block";document.getElementById("quizResult").style.display="none";renderQuestion();}
+document.getElementById("restartQuiz").addEventListener("click",restart);renderQuestion();
 })();
 </script>
 </body>
