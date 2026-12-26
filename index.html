@@ -1,141 +1,618 @@
 <!doctype html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title></title>
-<style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
-body{display:grid;place-items:center}
-canvas{display:block;width:100vw;height:100vh;touch-action:pan-y}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="MISSANGEL؛ دفتر مشاهدات نیمه‌شب. یادداشت‌هایی درباره نشانه‌ها، سکوت و چیزهایی که از کنارشان عبور می‌کنیم.">
+  <meta property="og:title" content="MISSANGEL — دفتر مشاهدات">
+  <meta property="og:description" content="هر چیزی که دیده می‌شود، تمام ماجرا نیست.">
+  <meta property="og:type" content="website">
+  <title>MISSANGEL — دفتر مشاهدات</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #11110f;
+      --ink-soft: #191917;
+      --paper: #e8e4da;
+      --muted: #96938a;
+      --line: rgba(232, 228, 218, .16);
+      --rust: #b34d39;
+      --rust-soft: #d16b50;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Vazirmatn, "IRANSansX", Tahoma, sans-serif;
+      --gutter: clamp(20px, 5vw, 76px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--ink); background: var(--rust-soft); }
+
+    .site-shell { overflow: hidden; }
+    .topbar {
+      min-height: 76px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      direction: ltr;
+      letter-spacing: .16em;
+      font: 700 12px/1 var(--sans);
+    }
+    .brand-mark {
+      width: 23px;
+      height: 23px;
+      border: 1px solid var(--rust);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .brand-mark::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: var(--rust);
+      border-radius: 50%;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 31px;
+      height: 1px;
+      background: var(--rust);
+      transform: rotate(-42deg);
+      opacity: .7;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+      color: #b7b3a9;
+      font-size: 12px;
+    }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--rust-soft); }
+    .top-index {
+      color: var(--muted);
+      direction: ltr;
+      font: 11px/1.4 var(--serif);
+      letter-spacing: .12em;
+    }
+
+    .hero {
+      min-height: min(760px, calc(100svh - 76px));
+      padding: 74px var(--gutter) 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+      align-items: center;
+      gap: 6vw;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--rust-soft);
+      font-size: 11px;
+      letter-spacing: .08em;
+      margin-bottom: 32px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--rust);
+    }
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(42px, 7.2vw, 104px);
+      line-height: 1.38;
+      font-weight: 500;
+      letter-spacing: -.055em;
+    }
+    h1 span {
+      color: var(--rust-soft);
+      white-space: nowrap;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+    .hero-intro {
+      max-width: 420px;
+      margin: 30px 0 0;
+      color: #aaa69d;
+      font-size: 14px;
+      line-height: 2.2;
+    }
+    .hero-foot {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 42px;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--paper);
+      font-size: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--rust);
+      transition: gap .2s ease, color .2s ease;
+    }
+    .text-link:hover { gap: 20px; color: var(--rust-soft); }
+    .text-link b { color: var(--rust-soft); font: 16px var(--serif); }
+    .hero-note { color: #77746d; font-size: 10px; }
+
+    .orbit-stage {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .orbit-stage::before, .orbit-stage::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      aspect-ratio: 1;
+    }
+    .orbit-stage::before { width: min(34vw, 390px); }
+    .orbit-stage::after { width: min(25vw, 285px); border-style: dashed; opacity: .55; }
+    .orbit-core {
+      width: min(19vw, 210px);
+      min-width: 150px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(179,77,57,.65);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: #151512;
+      box-shadow: 0 0 0 16px rgba(179,77,57,.025), 0 0 0 44px rgba(179,77,57,.018);
+    }
+    .orbit-core svg { width: 72%; height: auto; overflow: visible; }
+    .orbit-label {
+      position: absolute;
+      bottom: 5%;
+      left: 5%;
+      color: #77746d;
+      direction: ltr;
+      font: 10px/1.5 var(--serif);
+      letter-spacing: .18em;
+    }
+    .orbit-coord {
+      position: absolute;
+      top: 9%;
+      right: 2%;
+      color: var(--rust-soft);
+      direction: ltr;
+      font: 10px/1.5 var(--serif);
+    }
+    .crosshair {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--rust);
+      border-radius: 50%;
+      top: 19%;
+      left: 19%;
+    }
+    .crosshair::after {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 30px;
+      background: var(--rust);
+      top: -11px;
+      left: 4px;
+      transform: rotate(45deg);
+      transform-origin: center;
+    }
+
+    .ticker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px var(--gutter);
+      color: #77746d;
+      font-size: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ticker span:last-child { direction: ltr; font-family: var(--serif); letter-spacing: .12em; }
+
+    .section {
+      padding: 112px var(--gutter);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 54px;
+    }
+    .section-kicker {
+      color: var(--rust-soft);
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.5vw, 58px);
+      line-height: 1.5;
+      font-weight: 500;
+      letter-spacing: -.04em;
+    }
+    .section-aside {
+      max-width: 270px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2.1;
+    }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .file-card {
+      min-height: 290px;
+      padding: 27px 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--line);
+      transition: background .25s ease;
+    }
+    .file-card:first-child { border-right: 1px solid var(--line); }
+    .file-card:hover { background: var(--ink-soft); }
+    .file-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #77746d;
+      direction: ltr;
+      font: 11px var(--serif);
+    }
+    .file-meta i { color: var(--rust); font-style: normal; }
+    .file-card h3 {
+      margin: 35px 0 12px;
+      font-size: 23px;
+      font-weight: 500;
+    }
+    .file-card p {
+      max-width: 270px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2.1;
+    }
+    .file-arrow {
+      align-self: flex-start;
+      margin-top: 28px;
+      color: var(--rust-soft);
+      font: 20px var(--serif);
+      transition: transform .2s ease;
+    }
+    .file-card:hover .file-arrow { transform: translateX(-5px); }
+
+    .interlude {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 8vw;
+      align-items: center;
+      background: #171714;
+    }
+    .interlude-mark {
+      width: min(100%, 300px);
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin-inline: auto;
+    }
+    .interlude-mark::before, .interlude-mark::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(179,77,57,.42);
+      border-radius: 50%;
+    }
+    .interlude-mark::before { inset: 16%; }
+    .interlude-mark::after { inset: 31%; border-style: dashed; }
+    .interlude-mark span {
+      color: var(--rust-soft);
+      font: italic 72px/1 var(--serif);
+      transform: translateY(-5px);
+    }
+    .interlude-copy h2 { max-width: 560px; }
+    .interlude-copy p {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.25;
+      margin: 22px 0 0;
+    }
+
+    .question-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 5vw;
+      align-items: center;
+    }
+    .question-box {
+      min-height: 250px;
+      padding: clamp(26px, 5vw, 54px);
+      border: 1px solid var(--line);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .question-box::before {
+      content: "؟";
+      position: absolute;
+      top: 12px;
+      left: 26px;
+      color: rgba(179,77,57,.28);
+      font-size: 76px;
+      line-height: 1;
+    }
+    .question-label { color: var(--rust-soft); font-size: 11px; }
+    .question-text {
+      max-width: 760px;
+      margin: 36px 0;
+      font-size: clamp(21px, 3vw, 34px);
+      line-height: 1.9;
+      font-weight: 400;
+    }
+    .question-action {
+      align-self: flex-start;
+      padding: 0 0 8px;
+      border: 0;
+      border-bottom: 1px solid var(--rust);
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .question-action:hover, .question-action:focus-visible { color: var(--rust-soft); }
+    .question-aside {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2.2;
+    }
+    .question-aside strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--paper);
+      font: italic 32px var(--serif);
+      direction: ltr;
+    }
+
+    .footer {
+      padding: 34px var(--gutter) 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #77746d;
+      font-size: 10px;
+    }
+    .footer-brand { direction: ltr; letter-spacing: .14em; color: var(--paper); }
+    .footer-note { direction: ltr; font: 11px var(--serif); letter-spacing: .1em; }
+
+    :focus-visible { outline: 2px solid var(--rust-soft); outline-offset: 5px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 76px; gap: 30px; }
+      .hero-copy { max-width: 680px; }
+      .orbit-stage { min-height: 290px; }
+      .orbit-stage::before { width: min(62vw, 300px); }
+      .orbit-stage::after { width: min(46vw, 220px); }
+      .orbit-core { width: min(38vw, 175px); }
+      .file-grid { grid-template-columns: 1fr; }
+      .file-card, .file-card:first-child { min-height: 220px; border: 0; border-bottom: 1px solid var(--line); }
+      .file-card:last-child { border-bottom: 0; }
+      .interlude { grid-template-columns: 1fr; gap: 48px; }
+      .interlude-mark { width: 210px; }
+      .interlude-mark span { font-size: 56px; }
+      .question-layout { grid-template-columns: 1fr; }
+      .question-aside { max-width: 420px; }
+      .section { padding-top: 82px; padding-bottom: 82px; }
+    }
+    @media (max-width: 520px) {
+      .topbar { min-height: 66px; gap: 12px; }
+      .nav { gap: 15px; font-size: 11px; }
+      .top-index { display: none; }
+      .hero { padding-top: 64px; padding-bottom: 42px; }
+      .eyebrow { margin-bottom: 22px; }
+      h1 { font-size: clamp(40px, 12vw, 62px); line-height: 1.48; }
+      .hero-intro { margin-top: 20px; font-size: 13px; }
+      .hero-foot { margin-top: 28px; }
+      .orbit-stage { min-height: 240px; }
+      .ticker { font-size: 9px; }
+      .section-head { display: block; margin-bottom: 34px; }
+      .section-aside { margin-top: 16px; }
+      .file-card { padding-inline: 18px; }
+      .question-box { min-height: 270px; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="eye" aria-label="چشمی که حرکت اشاره‌گر را دنبال می‌کند"></canvas>
-<script>
-(()=>{
-'use strict';
-const canvas=document.getElementById('eye'),ctx=canvas.getContext('2d',{alpha:false});
-let w=0,h=0,dpr=1,px=.5,py=.5,sx=.5,sy=.5,raf=0;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function resize(){
- dpr=Math.min(devicePixelRatio||1,2);
- w=innerWidth;h=innerHeight;
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-addEventListener('resize',resize,{passive:true});
-function pointer(x,y){
- px=clamp(x/w,0,1);py=clamp(y/h,0,1);
-}
-addEventListener('pointermove',e=>pointer(e.clientX,e.clientY),{passive:true});
-addEventListener('pointerdown',e=>pointer(e.clientX,e.clientY),{passive:true});
-addEventListener('touchmove',e=>{if(e.touches[0])pointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-function ellipse(x,y,rx,ry,fill){
- ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
-}
-function render(){
- raf=requestAnimationFrame(render);
- sx+=(px-sx)*.105;sy+=(py-sy)*.105;
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
- const scale=Math.min(w/980,h/610,1.18);
- const ew=Math.min(w*.91,900*scale),eh=ew*.43;
- const cx=w/2,cy=h/2;
- ctx.save();ctx.translate(cx,cy);ctx.scale(ew/900,eh/387);
- const W=900,H=387;
- // Soft ambient depth behind the eye
- let glow=ctx.createRadialGradient(450,190,45,450,190,480);
- glow.addColorStop(0,'rgba(32,36,42,.42)');glow.addColorStop(.52,'rgba(12,14,18,.2)');glow.addColorStop(1,'rgba(0,0,0,0)');
- ctx.fillStyle=glow;ctx.fillRect(-40,-20,980,430);
- // Sculpted eyelid and orbital shadow
- ctx.save();
- ctx.shadowColor='rgba(0,0,0,.95)';ctx.shadowBlur=42;ctx.shadowOffsetY=18;
- ctx.beginPath();ctx.moveTo(32,194);ctx.bezierCurveTo(180,22,330,5,450,14);ctx.bezierCurveTo(600,7,755,65,868,194);ctx.bezierCurveTo(715,351,590,379,450,377);ctx.bezierCurveTo(300,382,155,330,32,194);ctx.closePath();
- let skin=ctx.createLinearGradient(0,0,0,390);skin.addColorStop(0,'#302d30');skin.addColorStop(.22,'#777276');skin.addColorStop(.48,'#171719');skin.addColorStop(.78,'#555055');skin.addColorStop(1,'#181719');
- ctx.fillStyle=skin;ctx.fill();ctx.restore();
- // Eyeball almond shape
- ctx.save();
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);ctx.bezierCurveTo(724,309,586,348,450,349);ctx.bezierCurveTo(300,350,166,305,42,194);ctx.closePath();
- ctx.clip();
- let sclera=ctx.createRadialGradient(460,177,28,450,194,430);
- sclera.addColorStop(0,'#fffdfb');sclera.addColorStop(.48,'#e6e2df');sclera.addColorStop(.8,'#aaa5a5');sclera.addColorStop(1,'#39363b');
- ctx.fillStyle=sclera;ctx.fillRect(0,0,900,390);
- // Fine scleral vessels
- for(let i=0;i<48;i++){
-  const side=i%2===0?-1:1,baseX=side<0?65:835,baseY=105+(i*37)%190;
-  ctx.beginPath();ctx.moveTo(baseX,baseY);
-  let x=baseX,y=baseY;
-  for(let j=0;j<4;j++){x+=side*(12+(i*j)%14);y+=(Math.sin(i*2+j*1.7))*5;ctx.lineTo(x,y)}
-  ctx.strokeStyle='rgba(133,48,55,'+(.055+(i%5)*.012)+')';ctx.lineWidth=.6+(i%3)*.25;ctx.stroke();
- }
- // Eye gaze direction, constrained to the eyeball
- const dx=(sx-.5)*2,dy=(sy-.5)*2;
- const irisX=450+dx*76,irisY=194+dy*34;
- const ir=119;
- // Iris outer cast shadow
- ellipse(irisX,irisY,ir+9,ir+9,'rgba(0,0,0,.58)');
- let iris=ctx.createRadialGradient(irisX-22,irisY-30,10,irisX,irisY,ir);
- iris.addColorStop(0,'#b9a47a');iris.addColorStop(.24,'#75613e');iris.addColorStop(.48,'#43351f');iris.addColorStop(.73,'#171a17');iris.addColorStop(1,'#050708');
- ellipse(irisX,irisY,ir,ir,iris);
- // Iris crypts and radial collagen fibres
- for(let i=0;i<720;i++){
-  const a=i*Math.PI*2/720+(Math.sin(i*12.989)*.004);
-  const inner=27+((i*37)%31),outer=ir-4-((i*17)%19);
-  const bend=Math.sin(i*2.4)*.035;
-  ctx.beginPath();ctx.moveTo(irisX+Math.cos(a)*inner,irisY+Math.sin(a)*inner);
-  ctx.quadraticCurveTo(irisX+Math.cos(a+bend)*(outer*.62),irisY+Math.sin(a+bend)*(outer*.62),irisX+Math.cos(a+bend*.3)*outer,irisY+Math.sin(a+bend*.3)*outer);
-  const n=i%7;
-  ctx.strokeStyle=n===0?'rgba(207,178,119,.48)':n<3?'rgba(174,145,91,.32)':'rgba(9,13,12,.42)';
-  ctx.lineWidth=n===0?1.25:.55+(i%3)*.22;ctx.stroke();
- }
- // Limbal ring and iris contraction rings
- ctx.beginPath();ctx.arc(irisX,irisY,ir-2,0,Math.PI*2);ctx.strokeStyle='rgba(2,5,7,.9)';ctx.lineWidth=5;ctx.stroke();
- for(let r=42;r<91;r+=7){ctx.beginPath();ctx.ellipse(irisX,irisY,r,r*(.97+(r%3)*.006),0,0,Math.PI*2);ctx.strokeStyle='rgba(205,174,113,.12)';ctx.lineWidth=1.3;ctx.stroke()}
- // Pupil with deep optical falloff
- let pupil=ctx.createRadialGradient(irisX-7,irisY-9,2,irisX,irisY,43);
- pupil.addColorStop(0,'#000');pupil.addColorStop(.75,'#010203');pupil.addColorStop(1,'#090b0c');
- ellipse(irisX,irisY,43,43,pupil);
- // Corneal spherical sheen
- let sheen=ctx.createRadialGradient(irisX-40,irisY-54,2,irisX-12,irisY-28,154);
- sheen.addColorStop(0,'rgba(255,255,255,.36)');sheen.addColorStop(.22,'rgba(255,255,255,.09)');sheen.addColorStop(1,'rgba(255,255,255,0)');
- ellipse(irisX-10,irisY-12,ir*.93,ir*.93,sheen);
- // Reflected softbox and small catchlights
- ctx.save();ctx.translate(irisX-43,irisY-58);ctx.rotate(-.42);
- let refl=ctx.createRadialGradient(0,0,1,0,0,38);refl.addColorStop(0,'rgba(255,255,255,.95)');refl.addColorStop(.35,'rgba(255,255,255,.48)');refl.addColorStop(1,'rgba(255,255,255,0)');
- ctx.fillStyle=refl;ctx.beginPath();ctx.ellipse(0,0,17,34,0,0,Math.PI*2);ctx.fill();ctx.restore();
- ellipse(irisX+34,irisY+40,5,7,'rgba(255,255,255,.48)');
- // Eyelid edges, tearline and wet highlights
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);
- ctx.strokeStyle='rgba(20,14,16,.92)';ctx.lineWidth=13;ctx.stroke();
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,52,324,35,450,39);ctx.bezierCurveTo(590,35,736,78,858,194);
- ctx.strokeStyle='rgba(235,224,220,.68)';ctx.lineWidth=2.2;ctx.stroke();
- ctx.beginPath();ctx.moveTo(42,194);ctx.bezierCurveTo(190,336,324,350,450,349);ctx.bezierCurveTo(590,348,736,309,858,194);
- ctx.strokeStyle='rgba(69,43,48,.9)';ctx.lineWidth=8;ctx.stroke();
- ctx.beginPath();ctx.moveTo(56,204);ctx.bezierCurveTo(210,330,330,341,450,340);ctx.bezierCurveTo(600,339,730,303,845,204);
- ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=2;ctx.stroke();
- ctx.restore();
- // Upper lid volume and skin folds
- ctx.beginPath();ctx.moveTo(30,193);ctx.bezierCurveTo(180,24,330,0,450,10);ctx.bezierCurveTo(620,0,760,65,872,193);
- ctx.strokeStyle='rgba(5,4,6,.9)';ctx.lineWidth=27;ctx.stroke();
- ctx.beginPath();ctx.moveTo(70,135);ctx.bezierCurveTo(260,8,630,2,828,136);
- ctx.strokeStyle='rgba(175,163,166,.2)';ctx.lineWidth=3;ctx.stroke();
- // Fine lashes along upper lid
- for(let i=0;i<82;i++){
-  const t=i/81,x=50+t*800,y=194-155*Math.sin(Math.PI*t)-8;
-  const len=10+(Math.sin(i*4.7)+1)*8;
-  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-4,y-len*.6,x-9-(t-.5)*8,y-len);
-  ctx.strokeStyle='rgba(5,4,5,'+(.42+(i%4)*.1)+')';ctx.lineWidth=.8+(i%3)*.35;ctx.stroke();
- }
- // Tear duct subtle pink
- let duct=ctx.createRadialGradient(52,194,2,52,194,37);duct.addColorStop(0,'rgba(160,79,83,.62)');duct.addColorStop(1,'rgba(160,79,83,0)');
- ellipse(55,194,34,25,duct);
- ctx.restore();
-}
-resize();render();
-})();
-</script>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="MISSANGEL، ابتدای صفحه">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>MISSANGEL</span>
+      </a>
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <a href="#files">پرونده‌ها</a>
+        <a href="#note">یادداشت</a>
+        <a href="#question">مکث</a>
+      </nav>
+      <span class="top-index">FIELD NOTES / 001</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">دفتر مشاهدات نیمه‌شب</div>
+          <h1 id="hero-title">همه‌چیز<br>آن‌طور که <span>دیده می‌شود</span> نیست.</h1>
+          <p class="hero-intro">این‌جا قرار نیست برای هر اتفاقی جواب آماده پیدا کنیم. فقط دقیق‌تر نگاه می‌کنیم؛ به نشانه‌ها، به سکوت‌ها و به جزئیاتی که معمولاً از کنارشان رد می‌شویم.</p>
+          <div class="hero-foot">
+            <a class="text-link" href="#files">ورود به پرونده‌ها <b aria-hidden="true">←</b></a>
+            <span class="hero-note">سه مسیر برای دیدن از زاویه‌ای دیگر</span>
+          </div>
+        </div>
+
+        <div class="orbit-stage" aria-hidden="true">
+          <span class="orbit-coord">35°41' / 51°25'</span>
+          <span class="crosshair"></span>
+          <div class="orbit-core">
+            <svg viewBox="0 0 220 120" fill="none" role="presentation">
+              <path d="M8 60C37 25 73 8 110 8s73 17 102 52c-29 35-65 52-102 52S37 95 8 60Z" stroke="#B34D39" stroke-width="1.2"/>
+              <circle cx="110" cy="60" r="31" stroke="#77746D" stroke-width="1"/>
+              <circle cx="110" cy="60" r="12" fill="#B34D39"/>
+              <circle cx="110" cy="60" r="4" fill="#11110F"/>
+              <path d="M110 0v18M110 102v18M0 60h18M202 60h18" stroke="#77746D" stroke-width=".8"/>
+            </svg>
+          </div>
+          <span class="orbit-label">OBSERVE / DO NOT ASSUME</span>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="شعار مجموعه">
+        <span>دیدن، آغازِ پرسیدن است.</span>
+        <span>NO. 001 — EST. AFTER DARK</span>
+      </div>
+
+      <section class="section" id="files" aria-labelledby="files-title">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">۰۱ / مسیرهای مشاهده</div>
+            <h2 id="files-title">سه در برای<br>ورود به تاریکی.</h2>
+          </div>
+          <p class="section-aside">هر پرونده یک دعوت است؛ نه برای باور کردن، برای دقیق‌تر دیدن. از هر کدام که خواستی شروع کن.</p>
+        </div>
+
+        <div class="file-grid">
+          <a class="file-card" href="#question">
+            <div class="file-meta"><span>FILE / 01</span><i>●</i></div>
+            <div>
+              <h3>نشانه‌ها</h3>
+              <p>اتفاق‌های کوچک، تکرارها و جزئیاتی که شاید معنایی فراتر از ظاهرشان داشته باشند.</p>
+            </div>
+            <span class="file-arrow" aria-hidden="true">↙</span>
+          </a>
+          <a class="file-card" href="#note">
+            <div class="file-meta"><span>FILE / 02</span><i>●</i></div>
+            <div>
+              <h3>سایه‌ها</h3>
+              <p>آن بخش از ما که کمتر درباره‌اش حرف می‌زنیم؛ ترس‌ها، تناقض‌ها و حقیقت‌های ناتمام.</p>
+            </div>
+            <span class="file-arrow" aria-hidden="true">↙</span>
+          </a>
+          <a class="file-card" href="#question">
+            <div class="file-meta"><span>FILE / 03</span><i>●</i></div>
+            <div>
+              <h3>پرسش‌ها</h3>
+              <p>به‌جای نسخه و پاسخ قطعی، سؤال‌هایی برای مکث کردن و دوباره فکر کردن.</p>
+            </div>
+            <span class="file-arrow" aria-hidden="true">↙</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section interlude" id="note" aria-labelledby="note-title">
+        <div class="interlude-mark" aria-hidden="true"><span>m.</span></div>
+        <div class="interlude-copy">
+          <div class="section-kicker">۰۲ / یادداشت سردبیر</div>
+          <h2 id="note-title">مشاهده کن.<br>اما زود قضاوت نکن.</h2>
+          <p>ذهن ما عاشق کامل کردن داستان‌های ناقص است. یک نگاه را به علاقه تعبیر می‌کند، یک سکوت را به بی‌اعتنایی و یک تصادف را به نشانه. این دفتر جای قطعیت نیست؛ جایی است برای جدا کردن آنچه واقعاً می‌دانیم از آنچه فقط حدس می‌زنیم.</p>
+        </div>
+      </section>
+
+      <section class="section" id="question" aria-labelledby="question-title">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">۰۳ / مکث کوتاه</div>
+            <h2 id="question-title">یک سؤال.<br>بدون جواب فوری.</h2>
+          </div>
+        </div>
+        <div class="question-layout">
+          <div class="question-box">
+            <span class="question-label">پرسشِ این لحظه</span>
+            <p class="question-text" id="question-text" aria-live="polite">کدام حقیقت را فقط به این دلیل نادیده می‌گیری که پذیرفتنش، چیزی را در زندگی‌ات تغییر می‌دهد؟</p>
+            <button class="question-action" id="next-question" type="button">پرسش دیگری ببین <span aria-hidden="true">←</span></button>
+          </div>
+          <aside class="question-aside">
+            <strong>take a breath.</strong>
+            لازم نیست همین حالا پاسخی پیدا کنی. گاهی دقیق دیدن، از جواب دادن مهم‌تر است.
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="footer-brand" href="#top">MISSANGEL</a>
+      <span>یک دفتر مستقل برای مشاهده و تأمل.</span>
+      <span class="footer-note">© 2026 / ALL NOTES RESERVED</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const questions = [
+        "کدام حقیقت را فقط به این دلیل نادیده می‌گیری که پذیرفتنش، چیزی را در زندگی‌ات تغییر می‌دهد؟",
+        "اگر قرار نبود کسی تو را قضاوت کند، کدام تصمیم را زودتر می‌گرفتی؟",
+        "آخرین باری که نظرت درباره یک نفر عوض شد، کدام جزئیات را قبلاً ندیده بودی؟",
+        "چه چیزی را با اطمینان می‌گویی، درحالی‌که هنوز فقط یک احتمال است؟",
+        "کدام عادت را نگه داشته‌ای، فقط چون به آن عادت کرده‌ای؟"
+      ];
+      const output = document.getElementById("question-text");
+      const button = document.getElementById("next-question");
+      let previous = 0;
+      button.addEventListener("click", () => {
+        let next = Math.floor(Math.random() * questions.length);
+        if (questions.length > 1 && next === previous) next = (next + 1) % questions.length;
+        previous = next;
+        output.textContent = questions[next];
+      });
+    })();
+  </script>
 </body>
 </html>
